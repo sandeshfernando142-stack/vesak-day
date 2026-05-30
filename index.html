@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vesak Card</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0d0520;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            font-family: 'Lora', serif;
+        }
+
+        .card {
+            position: relative;
+            width: 420px;
+            background: linear-gradient(160deg, #1a0a2e 0%, #2d1454 40%, #1a0a2e 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 215, 0, 0.35);
+            box-shadow:
+                0 0 60px rgba(255, 165, 0, 0.2),
+                0 0 120px rgba(200, 100, 255, 0.1),
+                0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Inner wrapper */
+        .card-inner {
+            position: relative;
+            z-index: 1;
+            padding: 0 0 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── Lanterns ── */
+        .lantern-wrap {
+            margin-top: 36px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            align-items: flex-end;
+        }
+
+        .lantern-svg {
+            filter: drop-shadow(0 0 18px rgba(255, 200, 80, 0.75));
+            animation: sway 3.5s ease-in-out infinite alternate;
+            transform-origin: top center;
+        }
+
+        .lantern-svg:nth-child(1) {
+            animation-duration: 3.5s;
+        }
+
+        .lantern-svg:nth-child(2) {
+            animation-delay: -1.2s;
+            animation-duration: 4s;
+        }
+
+        .lantern-svg:nth-child(3) {
+            animation-delay: -0.6s;
+            animation-duration: 3.2s;
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-4deg);
+            }
+
+            to {
+                transform: rotate(4deg);
+            }
+        }
+
+        /* ── Circular image ── */
+        .img-outer {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .halo {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            animation: pulse-halo 2.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .halo-1 {
+            width: 204px;
+            height: 204px;
+        }
+
+        .halo-2 {
+            width: 226px;
+            height: 226px;
+            border-color: rgba(255, 215, 0, 0.12);
+            animation-delay: 0.8s;
+        }
+
+        @keyframes pulse-halo {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        .image-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 215, 0, 0.55);
+            box-shadow:
+                0 0 30px rgba(255, 180, 0, 0.45),
+                0 0 60px rgba(255, 120, 0, 0.18);
+            background: #2d1454;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        /* ── From / To names ── */
+        .names-wrap {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .name-badge {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 13px;
+            color: rgba(255, 240, 200, 0.9);
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 50px;
+            padding: 5px 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .name-arrow {
+            font-size: 16px;
+            color: rgba(255, 215, 0, 0.6);
+        }
+
+        /* ── Title ── */
+        .title-wrap {
+            margin-top: 22px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .title-sub {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: rgba(255, 215, 0, 0.7);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .title-main {
+            font-family: 'Cinzel', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: #ffd700;
+            letter-spacing: 5px;
+            animation: shimmer 2.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 150, 0, 0.3);
+            }
+
+            50% {
+                text-shadow: 0 0 32px rgba(255, 215, 0, 0.95), 0 0 64px rgba(255, 200, 0, 0.5);
+            }
+        }
+
+        /* ── Divider ── */
+        .divider {
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 80%;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 215, 0, 0.5), transparent);
+        }
+
+        .divider-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffd700;
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        /* ── Message ── */
+        .message {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: rgba(255, 240, 200, 0.88);
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: center;
+            padding: 0 36px;
+        }
+
+        /* ── Lotus row ── */
+        .lotus-row {
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            align-items: flex-end;
+        }
+
+        .lotus-svg {
+            filter: drop-shadow(0 0 8px rgba(255, 120, 180, 0.65));
+            animation: float-up 3s ease-in-out infinite alternate;
+        }
+
+        .lotus-svg:nth-child(1) {
+            animation-duration: 3s;
+        }
+
+        .lotus-svg:nth-child(2) {
+            animation-delay: -1s;
+            animation-duration: 3.6s;
+        }
+
+        .lotus-svg:nth-child(3) {
+            animation-delay: -0.5s;
+            animation-duration: 2.8s;
+        }
+
+        @keyframes float-up {
+            from {
+                transform: translateY(0px);
+            }
+
+            to {
+                transform: translateY(-7px);
+            }
+        }
+
+        /* ── Footer ── */
+        .footer-text {
+            margin-top: 22px;
+            font-family: 'Lora', serif;
+            color: rgba(255, 215, 0, 0.55);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- Twinkling stars -->
+        <div class="stars" id="starsContainer"></div>
+
+        <div class="card-inner">
+
+            <!-- ── Lanterns ── -->
+            <div class="lantern-wrap">
+
+                <!-- Left small lantern -->
+                <svg class="lantern-svg" width="44" height="82" viewBox="0 0 44 82">
+                    <defs>
+                        <radialGradient id="lg1" cx="50%" cy="35%">
+                            <stop offset="0%" stop-color="rgba(255,255,200,0.45)" />
+                            <stop offset="100%" stop-color="rgba(200,100,0,0)" />
+                        </radialGradient>
+                    </defs>
+                    <line x1="22" y1="0" x2="22" y2="11" stroke="#ffd700" stroke-width="1.5" />
+                    <rect x="6" y="11" width="32" height="8" rx="3" fill="#b8760a" />
+                    <rect x="2" y="19" width="40" height="38" rx="8" fill="#e8a020" />
+                    <rect x="2" y="19" width="40" height="38" rx="8" fill="url(#lg1)" />
+                    <rect x="6" y="57" width="32" height="7" rx="3" fill="#b8760a" />
+                    <line x1="14" y1="64" x2="11" y2="78" stroke="#ffd700" stroke-width="1" />
+                    <line x1="22" y1="64" x2="22" y2="80" stroke="#ffd700" stroke-width="1" />
+                    <line x1="30" y1="64" x2="33" y2="78" stroke="#ffd700" stroke-width="1" />
+                    <ellipse cx="22" cy="38" rx="12" ry="14" fill="rgba(255,240,180,0.25)" />
+                    <text x="22" y="43" text-anchor="middle" font-size="14" fill="rgba(255,255,255,0.18)"
+                        font-family="serif">福</text>
+                </svg>
+
+                <!-- Centre big lantern -->
+                <svg class="lantern-svg" width="62" height="104" viewBox="0 0 62 104">
+                    <defs>
+                        <radialGradient id="lg2" cx="50%" cy="35%">
+                            <stop offset="0%" stop-color="rgba(255,255,200,0.5)" />
+                            <stop offset="100%" stop-color="rgba(180,80,0,0)" />
+                        </radialGradient>
+                    </defs>
+                    <line x1="31" y1="0" x2="31" y2="13" stroke="#ffd700" stroke-width="2" />
+                    <rect x="8" y="13" width="46" height="10" rx="4" fill="#a06a08" />
+                    <rect x="2" y="23" width="58" height="54" rx="12" fill="#f0a010" />
+                    <rect x="2" y="23" width="58" height="54" rx="12" fill="url(#lg2)" />
+                    <rect x="8" y="77" width="46" height="10" rx="4" fill="#a06a08" />
+                    <line x1="18" y1="87" x2="14" y2="101" stroke="#ffd700" stroke-width="1.2" />
+                    <line x1="31" y1="87" x2="31" y2="103" stroke="#ffd700" stroke-width="1.2" />
+                    <line x1="44" y1="87" x2="48" y2="101" stroke="#ffd700" stroke-width="1.2" />
+                    <ellipse cx="31" cy="50" rx="18" ry="21" fill="rgba(255,240,180,0.3)" />
+                    <text x="31" y="56" text-anchor="middle" font-size="22" fill="rgba(255,255,255,0.18)"
+                        font-family="serif">☸</text>
+                </svg>
+
+                <!-- Right small lantern -->
+                <svg class="lantern-svg" width="44" height="82" viewBox="0 0 44 82">
+                    <defs>
+                        <radialGradient id="lg3" cx="50%" cy="35%">
+                            <stop offset="0%" stop-color="rgba(255,255,200,0.45)" />
+                            <stop offset="100%" stop-color="rgba(200,100,0,0)" />
+                        </radialGradient>
+                    </defs>
+                    <line x1="22" y1="0" x2="22" y2="11" stroke="#ffd700" stroke-width="1.5" />
+                    <rect x="6" y="11" width="32" height="8" rx="3" fill="#b8760a" />
+                    <rect x="2" y="19" width="40" height="38" rx="8" fill="#e8a020" />
+                    <rect x="2" y="19" width="40" height="38" rx="8" fill="url(#lg3)" />
+                    <rect x="6" y="57" width="32" height="7" rx="3" fill="#b8760a" />
+                    <line x1="14" y1="64" x2="11" y2="78" stroke="#ffd700" stroke-width="1" />
+                    <line x1="22" y1="64" x2="22" y2="80" stroke="#ffd700" stroke-width="1" />
+                    <line x1="30" y1="64" x2="33" y2="78" stroke="#ffd700" stroke-width="1" />
+                    <ellipse cx="22" cy="38" rx="12" ry="14" fill="rgba(255,240,180,0.25)" />
+                    <text x="22" y="43" text-anchor="middle" font-size="14" fill="rgba(255,255,255,0.18)"
+                        font-family="serif">慈</text>
+                </svg>
+
+            </div>
+
+            <!-- ── Circular image ── -->
+            <div class="img-outer">
+                <div class="halo halo-2"></div>
+                <div class="halo halo-1"></div>
+                <div class="image-circle">
+                    <img src="https://i.pinimg.com/736x/31/d6/7c/31d67c4fdc8a7209e227e873cb5a6924.jpg"
+                        alt="Vesak – Buddha image" />
+                </div>
+            </div>
+
+            <!-- ── From / To ── -->
+            <div class="names-wrap">
+                <span class="name-badge">From Dimalka</span>
+                <span class="name-arrow">→</span>
+                <span class="name-badge">To Lihini</span>
+            </div>
+
+            <!-- ── Title ── -->
+            <div class="title-wrap">
+                <p class="title-sub">Celebrating</p>
+                <p class="title-main">VESAK</p>
+                <p class="title-sub" style="margin-top:6px; font-size:11px; letter-spacing:2px;">2026 · Poya Day</p>
+            </div>
+
+            <!-- ── Divider ── -->
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-dot"></div>
+                <div class="divider-line"></div>
+            </div>
+
+            <!-- ── Message ── -->
+            <p class="message">
+                May the light of the Dhamma illuminate your path.<br>
+                May all beings find peace, joy &amp; liberation.
+            </p>
+
+            <!-- ── Lotus flowers ── -->
+            <div class="lotus-row">
+
+                <svg class="lotus-svg" width="48" height="50" viewBox="0 0 48 50">
+                    <ellipse cx="24" cy="42" rx="10" ry="4" fill="rgba(100,200,255,0.28)" />
+                    <ellipse cx="24" cy="32" rx="6" ry="10" fill="#d4478a" />
+                    <ellipse cx="14" cy="30" rx="5" ry="9" fill="#e879a0" transform="rotate(-25 14 30)" />
+                    <ellipse cx="34" cy="30" rx="5" ry="9" fill="#e879a0" transform="rotate(25 34 30)" />
+                    <ellipse cx="7" cy="32" rx="4" ry="8" fill="#f49bc0" transform="rotate(-48 7 32)" />
+                    <ellipse cx="41" cy="32" rx="4" ry="8" fill="#f49bc0" transform="rotate(48 41 32)" />
+                    <ellipse cx="24" cy="26" rx="5" ry="8" fill="#fce4ef" />
+                    <ellipse cx="24" cy="28" rx="3" ry="2" fill="#ffd700" />
+                </svg>
+
+                <svg class="lotus-svg" width="62" height="62" viewBox="0 0 62 62">
+                    <ellipse cx="31" cy="54" rx="14" ry="5" fill="rgba(100,200,255,0.28)" />
+                    <ellipse cx="31" cy="42" rx="8" ry="13" fill="#c0407e" />
+                    <ellipse cx="17" cy="38" rx="6" ry="12" fill="#d4478a" transform="rotate(-25 17 38)" />
+                    <ellipse cx="45" cy="38" rx="6" ry="12" fill="#d4478a" transform="rotate(25 45 38)" />
+                    <ellipse cx="8" cy="41" rx="5" ry="10" fill="#e879a0" transform="rotate(-52 8 41)" />
+                    <ellipse cx="54" cy="41" rx="5" ry="10" fill="#e879a0" transform="rotate(52 54 41)" />
+                    <ellipse cx="31" cy="33" rx="7" ry="11" fill="#fce4ef" />
+                    <ellipse cx="31" cy="36" rx="4" ry="3" fill="#ffd700" />
+                </svg>
+
+                <svg class="lotus-svg" width="48" height="50" viewBox="0 0 48 50">
+                    <ellipse cx="24" cy="42" rx="10" ry="4" fill="rgba(100,200,255,0.28)" />
+                    <ellipse cx="24" cy="32" rx="6" ry="10" fill="#d4478a" />
+                    <ellipse cx="14" cy="30" rx="5" ry="9" fill="#e879a0" transform="rotate(-25 14 30)" />
+                    <ellipse cx="34" cy="30" rx="5" ry="9" fill="#e879a0" transform="rotate(25 34 30)" />
+                    <ellipse cx="7" cy="32" rx="4" ry="8" fill="#f49bc0" transform="rotate(-48 7 32)" />
+                    <ellipse cx="41" cy="32" rx="4" ry="8" fill="#f49bc0" transform="rotate(48 41 32)" />
+                    <ellipse cx="24" cy="26" rx="5" ry="8" fill="#fce4ef" />
+                    <ellipse cx="24" cy="28" rx="3" ry="2" fill="#ffd700" />
+                </svg>
+
+            </div>
+
+
+        </div><!-- /.card-inner -->
+    </div><!-- /.card -->
+
+    <script>
+        // Generate twinkling stars
+        const container = document.getElementById('starsContainer');
+        for (let i = 0; i < 65; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() * 2.5 + 0.5;
+            s.style.cssText = `
+      width:${size}px;
+      height:${size}px;
+      top:${Math.random() * 100}%;
+      left:${Math.random() * 100}%;
+      animation-delay:${(Math.random() * 3).toFixed(2)}s;
+      animation-duration:${(1.5 + Math.random() * 2).toFixed(2)}s;
+      opacity:${(0.3 + Math.random() * 0.7).toFixed(2)};
+    `;
+            container.appendChild(s);
+        }
+    </script>
+
+</body>
+
+</html>
